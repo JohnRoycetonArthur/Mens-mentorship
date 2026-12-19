@@ -253,8 +253,8 @@ function installCardHTML(compact){
   var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
   var btn=deferredPrompt?'<button type="button" class="btn" id="installBtn" style="margin-top:10px">Install app</button>':"";
   var steps=isIOS
-    ? '<ol class="install-steps"><li>Tap the <b>Share</b> button in Safari (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b> — “Men's mentorship” will appear on your home screen like a normal app.</li></ol>'
-    : '<ol class="install-steps"><li>Tap the <b>⋮ menu</b> in Chrome.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b> — “Men's mentorship” will appear on your home screen like a normal app.</li></ol>';
+    ? '<ol class="install-steps"><li>Tap the <b>Share</b> button in Safari (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b> — “Men’s mentorship” will appear on your home screen like a normal app.</li></ol>'
+    : '<ol class="install-steps"><li>Tap the <b>⋮ menu</b> in Chrome.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b> — “Men’s mentorship” will appear on your home screen like a normal app.</li></ol>';
   return '<section class="card"><h3 class="display">Add to your home screen</h3><p class="small dim" style="margin:6px 0 0">Install this page as an app — it opens full-screen and works offline. Your progress is saved on this phone.</p>'+btn+'<details class="install-more" '+(compact?"":"open")+'><summary>How to install</summary>'+steps+'</details></section>';
 }
 
