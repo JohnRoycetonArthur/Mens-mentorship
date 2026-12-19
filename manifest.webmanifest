@@ -1,0 +1,26 @@
+{
+  "name": "Men's mentorship",
+  "short_name": "Men's mentorship",
+  "description": "The Fall Leadership Group \u2014 Year One. 5 \u00d7 3 Reading Plan: daily New Testament, Psalms and Proverbs readings, meetings, memory work and Knowing God chapters.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d1712",
+  "theme_color": "#1d1712",
+  "icons": [
+    {
+      "src": "icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
