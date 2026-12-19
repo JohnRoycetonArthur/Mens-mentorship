@@ -108,25 +108,54 @@ details.install-more summary{color:var(--accent);font-weight:600;cursor:pointer;
 </style>
 </head>
 <body>
-<div id="installBar" style="position:sticky;top:0;z-index:999;display:none;align-items:center;justify-content:space-between;gap:12px;background:#2a2016;color:#f5e9d5;padding:10px 14px;font-size:15px;border-bottom:1px solid #4a3823">
-  <span id="installBarText">Add <b>Men&rsquo;s mentorship</b> to your home screen</span>
-  <button id="installBarBtn" type="button" style="background:#e08a5f;color:#1d1712;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer">Install</button>
+<div id="installGate" style="position:fixed;inset:0;z-index:2000;background:#1d1712;color:#f5e9d5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px">
+<style>
+@keyframes gatePulse{0%{box-shadow:0 0 0 0 rgba(224,138,95,.45)}70%{box-shadow:0 0 0 26px rgba(224,138,95,0)}100%{box-shadow:0 0 0 0 rgba(224,138,95,0)}}
+@keyframes gateDraw{to{stroke-dashoffset:0}}
+@keyframes gateFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gateFadeIn{animation:gateFade .6s ease both}
+#gateCheckPath{stroke-dasharray:60;stroke-dashoffset:60;animation:gateDraw .7s .25s ease forwards}
+#gateCheckCirc{stroke-dasharray:220;stroke-dashoffset:220;animation:gateDraw .8s ease forwards}
+</style>
+  <svg width="104" height="104" viewBox="0 0 512 512" style="border-radius:22px;animation:gatePulse 2.2s ease-out infinite" aria-hidden="true"><rect width="512" height="512" fill="#1d1712"/><rect x="118" y="86" width="276" height="340" rx="26" fill="#e08a5f"/><path d="M140 108 L248 96 L248 414 L140 402 Z" fill="#f7efdd"/><path d="M372 108 L264 96 L264 414 L372 402 Z" fill="#f2e9db"/><rect x="253" y="96" width="6" height="318" fill="#d97f4e"/><rect x="162" y="176" width="64" height="9" rx="4.5" fill="#cbb693"/><rect x="286" y="176" width="64" height="9" rx="4.5" fill="#c3ab84"/><rect x="162" y="232" width="64" height="9" rx="4.5" fill="#cbb693"/><rect x="286" y="232" width="64" height="9" rx="4.5" fill="#c3ab84"/><rect x="162" y="288" width="64" height="9" rx="4.5" fill="#cbb693"/><rect x="286" y="288" width="64" height="9" rx="4.5" fill="#c3ab84"/></svg>
+  <h1 style="font-size:28px;margin:20px 0 4px">Men&rsquo;s mentorship</h1>
+  <p style="margin:0 0 26px;color:#cbb693;font-size:15px">The Fall Leadership Group &middot; Year One<br>5 &times; 3 Reading Plan</p>
+  <div id="gateAction">
+    <button id="gateInstallBtn" type="button" style="display:none;background:#e08a5f;color:#1d1712;border:0;border-radius:12px;padding:16px 44px;font-size:19px;font-weight:700;cursor:pointer">Install</button>
+    <p id="gateHint" style="color:#cbb693;font-size:14px;margin:16px 0 0">One moment&hellip;</p>
+  </div>
+  <div id="gateDone" style="display:none" class="gateFadeIn">
+    <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle id="gateCheckCirc" cx="42" cy="42" r="34" fill="none" stroke="#7bc47f" stroke-width="5" stroke-linecap="round" transform="rotate(-90 42 42)"/><path id="gateCheckPath" d="M28 43 L38 53 L57 32" fill="none" stroke="#7bc47f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 style="font-size:23px;margin:16px 0 6px">Added to your home screen</h2>
+    <p style="color:#cbb693;font-size:15px;margin:0;max-width:320px">Close this tab and open <b style="color:#f5e9d5">Men&rsquo;s mentorship</b> from your home screen &mdash; that&rsquo;s where the app lives now.</p>
+  </div>
+  <div id="gateIos" style="display:none;max-width:330px" class="gateFadeIn">
+    <p style="font-size:16px;margin:0 0 10px">To add it on iPhone:</p>
+    <ol style="text-align:left;font-size:15px;line-height:1.55;color:#e9dcc3;margin:0;padding-left:22px">
+      <li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b> &mdash; Men&rsquo;s mentorship appears on your home screen like a normal app.</li>
+    </ol>
+  </div>
+  <div id="gateHave" style="display:none;max-width:330px" class="gateFadeIn">
+    <p style="font-size:16px;line-height:1.55;margin:0">Already installed? Open <b>Men&rsquo;s mentorship</b> from your home screen &mdash; that&rsquo;s the app.<br><br><span style="color:#cbb693;font-size:14px">Don&rsquo;t see it there? In Chrome&rsquo;s &#8942; menu, tap <b>Install app</b>.</span></p>
+  </div>
 </div>
 <script>
 (function(){
-  var bar=document.getElementById('installBar'),btn=document.getElementById('installBarBtn'),txt=document.getElementById('installBarText');
-  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
-  if(standalone)return;
-  var dp=null;
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;bar.style.display='flex';});
-  window.addEventListener('appinstalled',function(){bar.style.display='none';});
+  var gate=document.getElementById("installGate");
+  var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+  if(standalone){gate.style.display="none";return;}
+  var btn=document.getElementById("gateInstallBtn"),hint=document.getElementById("gateHint");
+  var dp=null,done=false;
+  function showOnly(id){["gateAction","gateDone","gateIos","gateHave"].forEach(function(x){document.getElementById(x).style.display=(x===id)?"block":"none";});}
+  function success(){if(done)return;done=true;showOnly("gateDone");}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;showOnly("gateAction");btn.style.display="inline-block";hint.textContent="Tap Install, then confirm when Chrome asks.";});
+  window.addEventListener("appinstalled",success);
+  btn.addEventListener("click",function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(c){if(c&&c.outcome==="accepted"){setTimeout(success,600);}dp=null;});});
   var isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  if(isiOS){txt.innerHTML='To install: tap <b>Share</b>, then <b>Add to Home Screen</b> &mdash; it will be named <b>Men&rsquo;s mentorship</b>';btn.style.display='none';bar.style.display='flex';}
-  btn.addEventListener('click',function(){
-    if(!dp)return;
-    dp.prompt();
-    dp.userChoice.then(function(){dp=null;bar.style.display='none';});
-  });
+  if(isiOS){showOnly("gateIos");}
+  else{setTimeout(function(){if(!dp&&!done){showOnly("gateHave");}},2800);}
 })();
 </script>
 <header class="top"><div class="inner"><div><p class="kicker">The Fall Leadership Group · Year One</p><p class="plan-title">5 × 3 Reading Plan</p></div><p class="days-count" id="headerCount">0 / 149 days</p></div></header>
