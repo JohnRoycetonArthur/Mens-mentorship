@@ -108,7 +108,7 @@ details.install-more summary{color:var(--accent);font-weight:600;cursor:pointer;
 </style>
 </head>
 <body>
-<div id="installBar" hidden style="position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#2a2016;color:#f5e9d5;padding:10px 14px;font-size:15px;border-bottom:1px solid #4a3823">
+<div id="installBar" style="position:sticky;top:0;z-index:999;display:none;align-items:center;justify-content:space-between;gap:12px;background:#2a2016;color:#f5e9d5;padding:10px 14px;font-size:15px;border-bottom:1px solid #4a3823">
   <span id="installBarText">Add <b>Men&rsquo;s mentorship</b> to your home screen</span>
   <button id="installBarBtn" type="button" style="background:#e08a5f;color:#1d1712;border:0;border-radius:8px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer">Install</button>
 </div>
@@ -118,14 +118,14 @@ details.install-more summary{color:var(--accent);font-weight:600;cursor:pointer;
   var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
   if(standalone)return;
   var dp=null;
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;bar.hidden=false;});
-  window.addEventListener('appinstalled',function(){bar.hidden=true;});
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;bar.style.display='flex';});
+  window.addEventListener('appinstalled',function(){bar.style.display='none';});
   var isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  if(isiOS){txt.innerHTML='To install: tap <b>Share</b>, then <b>Add to Home Screen</b> &mdash; it will be named <b>Men&rsquo;s mentorship</b>';btn.style.display='none';bar.hidden=false;}
+  if(isiOS){txt.innerHTML='To install: tap <b>Share</b>, then <b>Add to Home Screen</b> &mdash; it will be named <b>Men&rsquo;s mentorship</b>';btn.style.display='none';bar.style.display='flex';}
   btn.addEventListener('click',function(){
     if(!dp)return;
     dp.prompt();
-    dp.userChoice.then(function(){dp=null;bar.hidden=true;});
+    dp.userChoice.then(function(){dp=null;bar.style.display='none';});
   });
 })();
 </script>
