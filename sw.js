@@ -1,7 +1,7 @@
 /* Men's mentorship — service worker
    Caches the app shell and all reading data (which lives inside index.html)
    so the app works fully offline after first load. */
-const CACHE = 'mens-mentorship-v4';
+const CACHE = 'mens-mentorship-v5';
 const CORE = [
   './index.html',
   './',
